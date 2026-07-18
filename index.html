@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi Mane — Data &amp; Cloud Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1520;
+    --bg-panel: #141D2B;
+    --bg-panel-raised: #182234;
+    --ink: #E9EDF3;
+    --ink-dim: #8E9BAF;
+    --line: #253046;
+    --bronze: #C4784A;
+    --silver: #A9B4C4;
+    --gold: #E0B24C;
+    --cyan: #4FC3C9;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3{ font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+  a{ color: var(--cyan); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+  :focus-visible{ outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  /* HERO */
+  .hero{ padding: 110px 0 90px; position: relative; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .12em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 22px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(224,178,76,0.18); }
+  .hero h1{ font-size: clamp(34px, 6vw, 58px); line-height: 1.05; max-width: 11ch; }
+  .hero .role{ color: var(--ink-dim); font-size: clamp(16px,2.4vw,19px); margin-top: 18px; max-width: 46ch; }
+  .hero .meta{ margin-top: 34px; display:flex; flex-wrap:wrap; gap: 10px 22px; font-family:'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-dim); }
+  .hero .meta a{ color: var(--ink-dim); }
+  .hero .meta a:hover{ color: var(--cyan); }
+  .avail{ display:inline-block; margin-top: 30px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-family:'IBM Plex Mono',monospace; font-size:12px; color: var(--silver); }
+  .avail b{ color: var(--gold); }
+
+  /* PIPELINE RAIL */
+  .pipeline{ position: relative; }
+  .rail{
+    position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--bronze), var(--silver), var(--gold));
+    opacity: .55;
+  }
+  @media (max-width: 620px){ .rail{ left: 14px; } }
+
+  .stage{ position: relative; padding: 70px 0 30px 76px; }
+  @media (max-width: 620px){ .stage{ padding-left: 46px; } }
+  .stage:first-of-type{ padding-top: 20px; }
+
+  .node{
+    position:absolute; left: 28px; top: 76px; transform: translateX(-50%);
+    width: 16px; height:16px; border-radius:50%;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--node-color);
+    background: var(--node-color);
+  }
+  @media (max-width: 620px){ .node{ left: 14px; } }
+
+  .stage-tag{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size: 12px; letter-spacing:.14em; text-transform: uppercase;
+    color: var(--stage-color); margin-bottom: 10px;
+  }
+  .stage-tag .idx{ opacity:.6; }
+  .stage h2{ font-size: clamp(22px, 3.4vw, 30px); margin-bottom: 8px; }
+  .stage .sub{ color: var(--ink-dim); font-size: 14.5px; margin-bottom: 30px; max-width: 58ch; }
+
+  .card{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card-head{ display:flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+  .card-head h3{ font-size: 17px; color: var(--ink); }
+  .card-head .org{ color: var(--ink-dim); font-weight: 400; font-family: 'IBM Plex Sans'; }
+  .card-head .dates{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-dim); white-space: nowrap; }
+  .card .stack{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--silver); margin-bottom: 14px; }
+  .card ul{ list-style: none; }
+  .card li{ position: relative; padding-left: 18px; font-size: 14.5px; color: #C7D0DD; margin-bottom: 8px; }
+  .card li::before{ content:'→'; position:absolute; left:0; color: var(--stage-color); font-family:'IBM Plex Mono',monospace; font-size: 12px; }
+  .card li:last-child{ margin-bottom: 0; }
+
+  /* SKILLS GRID (gold stage) */
+  .skillgrid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 560px){ .skillgrid{ grid-template-columns: 1fr; } }
+  .skillcard{ background: var(--bg-panel); border:1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .skillcard h4{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing:.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .skillcard p{ font-size: 13.5px; color: #C7D0DD; }
+
+  .note{
+    display:flex; gap: 12px; align-items:flex-start;
+    background: var(--bg-panel-raised); border: 1px dashed var(--line);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 26px; font-size: 13.5px; color: var(--ink-dim);
+  }
+  .note .dot{ margin-top: 4px; width:8px; height:8px; border-radius:50%; background: var(--cyan); flex-shrink:0; box-shadow: 0 0 0 3px rgba(79,195,201,0.15); }
+  .note b{ color: var(--cyan); font-weight: 500; }
+
+  .certs{ display:flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .certs span{
+    font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--silver);
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+  }
+
+  /* CTA / FOOTER */
+  .cta{ padding: 90px 0 60px; text-align: center; border-top: 1px solid var(--line); margin-top: 50px; }
+  .cta h2{ font-size: clamp(24px,4vw,34px); margin-bottom: 12px; }
+  .cta p{ color: var(--ink-dim); max-width: 44ch; margin: 0 auto 30px; }
+  .cta-row{ display:flex; gap: 14px; justify-content:center; flex-wrap: wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size: 13px; padding: 12px 22px; border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .btn.primary{ background: var(--gold); color: #16110A; border-color: var(--gold); font-weight: 500; }
+  .btn.primary:hover{ text-decoration:none; filter: brightness(1.08); }
+  .btn.ghost{ color: var(--ink); }
+  .btn.ghost:hover{ text-decoration:none; border-color: var(--cyan); color: var(--cyan); }
+  footer{ text-align:center; padding: 30px 0 50px; color: var(--ink-dim); font-size: 12px; font-family:'IBM Plex Mono',monospace; }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Open to AWS Cloud &amp; DevOps Internships</div>
+      <h1>Prachi Mane</h1>
+      <p class="role">Data engineer building toward AWS cloud infrastructure &amp; DevOps — pipelines, automation, and system reliability, applied to cloud.</p>
+      <div class="meta">
+        <a href="mailto:maneprachi328@gmail.com">maneprachi328@gmail.com</a>
+        <span>+91-8668899782</span>
+        <a href="https://linkedin.com/in/prachi-mane" target="_blank" rel="noopener">linkedin.com/in/prachi-mane</a>
+        <span>Pune, Maharashtra</span>
+      </div>
+      <div class="avail">Status: <b>available immediately</b></div>
+    </section>
+
+    <div class="pipeline">
+      <div class="rail" aria-hidden="true"></div>
+
+      <!-- BRONZE -->
+      <section class="stage" style="--stage-color: var(--bronze); --node-color: var(--bronze);">
+        <div class="node" aria-hidden="true"></div>
+        <div class="stage-tag"><span class="idx">01 /</span> Bronze — Raw Experience</div>
+        <h2>Where the reps came from</h2>
+        <p class="sub">Internships that built the habits underneath cloud work: debugging under real constraints, automating manual steps, and working inside a team's build–test–deploy cycle.</p>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Software Developer Intern <span class="org">— Psyber Gadgets Supports And Code Pvt Ltd</span></h3>
+            <div class="dates">Feb – May 2026</div>
+          </div>
+          <div class="stack">Live project: Lodge Management System</div>
+          <ul>
+            <li>Debugged and performance-tuned a multi-module app (booking, inventory, billing), cutting load time ~20%.</li>
+            <li>Implemented role-based access control (Admin/Manager) — the same access-scoping logic behind IAM policies.</li>
+            <li>Worked a full build–test–deploy cycle with a 4-person team, coordinating integration and release readiness.</li>
+            <li>Built an automated invoice-generation module, removing a manual processing step.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Data Science &amp; Analytics Intern <span class="org">— The Developers Arena</span></h3>
+            <div class="dates">Oct 2025 – Jan 2026</div>
+          </div>
+          <ul>
+            <li>Built end-to-end ETL pipelines turning 10,000+ raw records into analysis-ready datasets.</li>
+            <li>Automated data cleaning &amp; validation in Python (Pandas, NumPy), removing manual steps.</li>
+            <li>Shipped Power BI dashboards for KPI monitoring, cutting manual reporting effort ~30%.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SILVER -->
+      <section class="stage" style="--stage-color: var(--silver); --node-color: var(--silver);">
+        <div class="node" aria-hidden="true"></div>
+        <div class="stage-tag"><span class="idx">02 /</span> Silver — Refined Builds</div>
+        <h2>Projects, cleaned up and shipped</h2>
+        <p class="sub">Full builds — data modeled, pipelines staged, and something a user could actually touch at the end.</p>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Call Center Data Analytics</h3>
+          </div>
+          <div class="stack">MySQL · Python (Pandas) · Excel · Tableau</div>
+          <ul>
+            <li>Architected a 3-layer ETL pipeline (Bronze/Silver/Gold Medallion Architecture) for staged, structured transformations.</li>
+            <li>Analyzed 10,000+ call records to surface agent performance patterns and billing anomalies.</li>
+            <li>Built 3 interactive Tableau dashboards for call volume, billing, and agent KPIs.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Expense Tracker</h3>
+          </div>
+          <div class="stack">HTML · CSS · Bootstrap · Java · MySQL</div>
+          <ul>
+            <li>Full-stack expense tracker with categorized entry and monthly budgeting.</li>
+            <li>Relational MySQL schema supporting multi-category filtering and date-range queries.</li>
+            <li>Java backend for budget-threshold alerts and monthly summary generation.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- GOLD -->
+      <section class="stage" style="--stage-color: var(--gold); --node-color: var(--gold);">
+        <div class="node" aria-hidden="true"></div>
+        <div class="stage-tag"><span class="idx">03 /</span> Gold — Deployment Ready</div>
+        <h2>What's ready to run</h2>
+        <p class="sub">Core AWS fundamentals and DevOps concepts, plus the engineering habits that transfer directly: pipelines, automation, access control.</p>
+
+        <div class="skillgrid">
+          <div class="skillcard">
+            <h4>Cloud fundamentals</h4>
+            <p>AWS basics — EC2, S3, IAM (conceptual). DevOps principles — CI/CD concepts, infrastructure automation basics.</p>
+          </div>
+          <div class="skillcard">
+            <h4>Programming &amp; scripting</h4>
+            <p>Python (Pandas, NumPy), SQL, PL/SQL, Java.</p>
+          </div>
+          <div class="skillcard">
+            <h4>Pipelines &amp; architecture</h4>
+            <p>ETL design, Medallion Architecture (Bronze/Silver/Gold), data validation &amp; quality checks.</p>
+          </div>
+          <div class="skillcard">
+            <h4>Core foundations</h4>
+            <p>Version-controlled team development, role-based access implementation, performance debugging.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <div class="dot" aria-hidden="true"></div>
+          <div><b>In progress —</b> this site itself is being built as a hands-on AWS project: static hosting on S3, with a GitHub Actions pipeline to auto-deploy on push. That build log will land here once it's live.</div>
+        </div>
+
+        <div class="certs">
+          <span>Power BI Certification</span>
+          <span>NPTEL Big Data Computing — IIT Kanpur (Elite)</span>
+          <span>Data Analysis &amp; Visualization (140 Hrs)</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta">
+      <h2>Let's talk cloud.</h2>
+      <p>MCA graduate, immediately available, and building toward AWS Cloud Infrastructure &amp; DevOps one deployed project at a time.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:maneprachi328@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://linkedin.com/in/prachi-mane" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+    </section>
+
+    <footer>Pune, Maharashtra · Built &amp; (soon) deployed on AWS S3</footer>
+  </div>
+
+</body>
+</html>
